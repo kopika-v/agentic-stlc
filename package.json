@@ -1,0 +1,27 @@
+{
+  "name": "agentic-stlc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright + TypeScript UI tests for the demoqa Practice Form",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:smoke": "PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/1-smoke playwright test --grep @smoke",
+    "test:new": "PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/2-new playwright test --grep @new --grep-invert @smoke",
+    "test:impacted": "PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/3-impacted playwright test --grep @impacted",
+    "test:core": "PLAYWRIGHT_HTML_OUTPUT_DIR=playwright-report/4-core playwright test --grep @core --grep-invert @smoke",
+    "test:ordered": "npm run test:smoke; s=$?; npm run test:new; n=$?; npm run test:impacted; i=$?; npm run test:core; c=$?; exit $((s|n|i|c))",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "dotenv": "18.0.10",
+    "typescript": "7.1.2"
+  }
+}
